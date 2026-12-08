@@ -3,7 +3,7 @@
  * Data (loaded by <script> tags in index.html, written by build_site.py):
  *
  * window.ED_STATS = {
- *   headline: { lede, tiles: [{value, label, sub}], sources: [path] },
+ *   headline: { lede, tiles: [{value, label, sub}] },
  *   statsIntro, charts: [{ kind: 'hbar'|'grouped'|'stacked'|'funnel', title, sub, wide, source, ...kind data }],
  *     hbar:    items: [{label, value, color, note}], log, unit
  *     grouped: cats: [label], series: [{name, values, color}], pct, xLabel
@@ -77,7 +77,6 @@
     if (t.sub) d.appendChild(h('div', 's', t.sub));
     $('#heroTiles').appendChild(d);
   });
-  if (hd.sources) $('#heroSources').textContent = 'Sources: ' + hd.sources.join('; ');
 
   /* ---------- legend + filter chips ---------- */
   var legend = $('#legend');

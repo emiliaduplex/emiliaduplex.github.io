@@ -13,24 +13,14 @@ window.ED_STATS = {
    },
    {
     "value": "2.42M",
-    "label": "base sessions",
+    "label": "sessions",
     "sub": "1.44M delegation + tool use, 981k spoken QA"
    },
    {
     "value": "10",
     "label": "languages",
     "sub": "user and assistant speech in the delegation data"
-   },
-   {
-    "value": "10",
-    "label": "partitions",
-    "sub": "QA, overlays, agent sessions"
    }
-  ],
-  "sources": [
-   "sections/statistics.tex (Generated hours, filtering and release)",
-   "sections/pipeline.tex (session families)",
-   "stats/*.json (partition count)"
   ]
  },
  "charts": [

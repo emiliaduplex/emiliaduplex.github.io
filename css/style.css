@@ -9,6 +9,7 @@
   --line: #e2e4e1;
   --line-2: #cfd3d0;
   --accent: #2b4c7e;
+  --github-mark: url("../assets/github-mark.svg");
   --user: #2e7d6f;
   --user-soft: #d7ede8;
   --asst: #3b5ea8;
@@ -46,6 +47,7 @@
     --ev-interrupt: #f0786a; --ev-paste: #9db8d6;
     --c1: #8aa8e8; --c2: #5cc2ae; --c3: #e0b06a; --c4: #e48a84; --c5: #b79ce0; --c6: #5d7aa8; --c7: #6b7685;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    --github-mark: url("../assets/github-mark-white.svg");
     color-scheme: dark;
   }
 }
@@ -59,6 +61,7 @@
   --ev-interrupt: #f0786a; --ev-paste: #9db8d6;
   --c1: #8aa8e8; --c2: #5cc2ae; --c3: #e0b06a; --c4: #e48a84; --c5: #b79ce0; --c6: #5d7aa8; --c7: #6b7685;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  --github-mark: url("../assets/github-mark-white.svg");
   color-scheme: dark;
 }
 
@@ -98,6 +101,7 @@ h3 { font-size: 18px; margin: 28px 0 6px; }
 .tile .s { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-2); font-size: 14px; }
+.github-mark { width: 18px; height: 18px; flex: none; background: var(--github-mark) center / contain no-repeat; }
 .btn-disabled { color: var(--ink-3); background: var(--bg-alt); cursor: default; }
 .fine { font-size: 12.5px; color: var(--ink-3); }
 
