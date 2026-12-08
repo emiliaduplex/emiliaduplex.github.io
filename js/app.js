@@ -9,7 +9,7 @@
  *     grouped: cats: [label], series: [{name, values, color}], pct, xLabel
  *     stacked: parts: [{label, value, color}]
  *     funnel:  steps: [{label, value, display, note}]
- *   pipeline: { steps: [{title, text, who}], contract: [html string], sources: [path] }
+ *   pipeline: { steps: [{title, text, who}], contract: [html string] }
  * }
  * window.ED_SESSIONS = {
  *   categories: [{id, label}],
@@ -388,5 +388,4 @@
     if (st.who) d.appendChild(h('p', 'who', st.who)); $('#steps').appendChild(d);
   });
   (pl.contract || []).forEach(function (c) { var li = h('li'); li.innerHTML = c; $('#contract').appendChild(li); });
-  if (pl.sources) $('#pipelineSources').textContent = 'Sources: ' + pl.sources.join('; ');
 })();

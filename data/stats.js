@@ -459,9 +459,6 @@ window.ED_STATS = {
    "Listener backchannels, hesitation pauses and bystander speech sit in partitions of their own: the assistant must keep talking or keep waiting.",
    "Delegation: a short spoken acknowledgement goes with the <code>delegate</code> call; backend progress (spoken at &ge; 8 s spacing) and the result arrive on the same clock, with activity heartbeats in &ge; 12 s quiet stretches.",
    "Half of delegation turns interleave speech with pasted or typed text or images."
-  ],
-  "sources": [
-   "sections/pipeline.tex (families, supervision design, design choices, QA data)"
   ]
  },
  "statsIntro": "Charts are drawn from the statistics files behind the paper's Figure 6 and partition table.",
