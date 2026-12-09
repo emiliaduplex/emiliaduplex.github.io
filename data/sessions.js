@@ -132,6 +132,9 @@ window.ED_SESSIONS = {
      "label": "Reply starts",
      "text": "0.80 s after the user stops"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -257,6 +260,9 @@ window.ED_SESSIONS = {
      "label": "Reply starts",
      "text": "0.80 s after the user stops"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -408,6 +414,9 @@ window.ED_SESSIONS = {
      "label": "Listener backchannel",
      "text": "\"sure\": the assistant keeps talking"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -489,6 +498,9 @@ window.ED_SESSIONS = {
      "label": "Hesitation pause",
      "text": "2.7 s pause after \"should\": the assistant waits"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -576,6 +588,9 @@ window.ED_SESSIONS = {
      "label": "Synthetic bystander reaction",
      "text": "okay"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -668,7 +683,7 @@ window.ED_SESSIONS = {
      "t": 14.45,
      "type": "paste",
      "label": "Pasted text",
-     "text": "You are given a string `s` consisting of lowercase English letters. Your task is to write a function that removes all duplicate characters from the string whil…"
+     "text": "You are given a string `s` consisting of lowercase English letters. Your task is to write a function that removes all duplicate characters from the string while maintaining the order of their first appearance. \n\n**Input:**\n- A single string `s` (1 ≤ |s| ≤ 10^5).\n\n**Output:**\n- A string with all duplicate characters removed, preserving the order of their first occurrence.\n\n**Sample Input:**\n```\nabacbd\n```\n\n**Sample Output:**\n```\nabcd\n```"
     },
     {
      "t": 21.49,
@@ -688,6 +703,9 @@ window.ED_SESSIONS = {
      "label": "Backend result",
      "text": "Done — the function walks the string once, keeps a set of characters already seen, and returns only the first occurrence of each. For the sample input abacbd i…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Aiden"
    ]
   },
   {
@@ -808,7 +826,7 @@ window.ED_SESSIONS = {
      "t": 1.661,
      "type": "paste",
      "label": "Pasted text",
-     "text": "Given an array of integers, find all unique triplets in the array that sum up to zero. The solution set must not contain duplicate triplets. **Input:** - A lis…"
+     "text": "Given an array of integers, find all unique triplets in the array that sum up to zero. The solution set must not contain duplicate triplets.\n\n**Input:**\n- A list of integers, e.g., `[-1, 0, 1, 2, -1, -4]`\n\n**Output:**\n- A list of lists, where each inner list contains three integers that sum up to zero, e.g., `[[-1, -1, 2], [-1, 0, 1]]`\n\n**Sample Input:**\n```\n[-1, 0, 1, 2, -1, -4]\n```\n\n**Sample Output:**\n```\n[[-1, -1, 2], [-1, 0, 1]]\n```"
     },
     {
      "t": 5.86,
@@ -840,6 +858,9 @@ window.ED_SESSIONS = {
      "label": "Tool result (get_bus_schedule)",
      "text": "{\"status\":\"success\",\"data\":{\"route_number\":\"23\",\"schedule\":[{\"time\":\"08:00 AM\",\"destination\":\"Central Station\"},{\"time\":\"09:00 AM\",\"destination\":\"City Park\"},{…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Uncle_Fu"
    ]
   },
   {
@@ -1016,6 +1037,9 @@ window.ED_SESSIONS = {
      "label": "Tool result (github__get_pull_request)",
      "text": "{\"number\":42,\"title\":\"Add retry logic to webhook dispatcher\",\"state\":\"open\",\"author\":\"jdoe\",\"draft\":false,\"commits\":6,\"changed_files\":9,\"additions\":214,\"deleti…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Uncle_Fu"
    ]
   },
   {
@@ -1137,7 +1161,7 @@ window.ED_SESSIONS = {
      "t": 12.55,
      "type": "paste",
      "label": "Pasted text",
-     "text": "You are given a binary tree where each node contains an integer value. Your task is to write a function that computes the sum of all the values in the tree. Th…"
+     "text": "You are given a binary tree where each node contains an integer value. Your task is to write a function that computes the sum of all the values in the tree. The tree is represented using a class-based structure with each node having a value and pointers to its left and right children.\n\n**Input:**\n- The root node of a binary tree. Each node is an instance of the `TreeNode` class.\n\n**Output:**\n- An integer representing the sum of all values in the binary tree.\n\n**Sample Input:**\n```\n        1\n       / \\\n      2   3\n     / \\\n    4   5\n```\n\n**Sample Output:**\n```\n15\n```"
     },
     {
      "t": 14.17,
@@ -1169,6 +1193,9 @@ window.ED_SESSIONS = {
      "label": "Backend result",
      "text": "Done: the binary tree sum is a simple recursion, adding the node's value to the sums of its left and right children, and it returns 15 for the sample tree. ```…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   },
   {
@@ -1282,6 +1309,9 @@ window.ED_SESSIONS = {
      "label": "Reply starts",
      "text": "0.80 s after the user stops"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Serena"
    ]
   },
   {
@@ -1406,6 +1436,9 @@ window.ED_SESSIONS = {
      "label": "Backend result",
      "text": "致辞写好了，开头先感谢评审专家，然后讲零碳机场和光伏敷设的意义，最后落到绿色发展上，全文一千五百字以上。 尊敬的评审专家、各位专家朋友： 大家好！首先，请允许我代表山西航产集团向各位专家朋友表示衷心的感谢和诚挚的欢迎！感谢各位专家能够抽出宝贵的时间参加今天的评审会，共同对《太原武宿国际机场光伏敷设关键技术研究报告》进…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Vivian"
    ]
   },
   {
@@ -1573,7 +1606,7 @@ window.ED_SESSIONS = {
      "t": 21.002,
      "type": "paste",
      "label": "Pasted text",
-     "text": "Which one is correct, you can only choose one of the options, the question is:[How can you use your literature review question to focus your review effectively…"
+     "text": "Which one is correct, you can only choose one of the options, the question is:[How can you use your literature review question to focus your review effectively??]The options are:[ Set the review question only after you have reviewed all available literature;\n\nEnsure your review question defines the scope of your review and the terms used;\n\nUse the review question as a guide but do not use it to structure your review;\n\nExplore the review question only when you write up your review]."
     },
     {
      "t": 21.67,
@@ -1597,7 +1630,7 @@ window.ED_SESSIONS = {
      "t": 49.89,
      "type": "paste",
      "label": "Pasted text",
-     "text": "A researcher is at the planning stages of her project. She would like to present her ideas to other researchers internationally so that she can obtain feedback…"
+     "text": "A researcher is at the planning stages of her project. She would like to present her ideas to other researchers internationally so that she can obtain feedback, build networks, modify ideas and develop her research. What would be the quickest and most effective way for her to do this?\n\n\nA radio chat show\n\nA book chapter\n\nHer university website\n\nAn academic networking site"
     },
     {
      "t": 51.71,
@@ -1611,6 +1644,9 @@ window.ED_SESSIONS = {
      "label": "Backend progress",
      "text": "Weighed the four channels: a radio show, a book chapter, a university website and an academic networking site; the last one gives the fastest international rea…"
     }
+   ],
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
    ]
   }
  ]

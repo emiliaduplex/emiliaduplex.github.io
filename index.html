@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EmiliaDuplex Demo</title>
 <meta name="description" content="EmiliaDuplex: a large-scale synthetic full-duplex two-channel dialogue corpus with delegation, tool use and conversational timing.">
-<link rel="stylesheet" href="css/style.css?v=2649408db5f1">
+<link rel="stylesheet" href="css/style.css?v=bb90ba939e4a">
 <script>
   // Theme: saved choice or system preference. Wrapped: storage can be blocked.
   (function () {
@@ -16,8 +16,8 @@
 </script>
 <!-- Plain scripts let the page load from GitHub Pages or from a local file. -->
 <script src="data/stats.js?v=095c24cc1c55"></script>
-<script src="data/sessions.js"></script>
-<script src="data/languages.js"></script>
+<script src="data/sessions.js?v=09d48a5cb7e4"></script>
+<script src="data/languages.js?v=a5c7660456d9"></script>
 </head>
 <body>
 <header class="topbar">
@@ -58,7 +58,10 @@
       <h2>Sample sessions</h2>
       <p class="section-intro">Each session has two channels: the <span class="ch ch-user">user</span> and the
         <span class="ch ch-asst">assistant</span>. Play the mix or solo one channel. The timeline follows playback;
-        click any speech span, marker or transcript line to jump there.</p>
+        click a speech span, marker or transcript timestamp to jump there.</p>
+      <p class="section-intro">In our AmphionLive training, we use synthesized assistant speech only to determine
+        when the assistant’s text appears on the training timeline. Some voices use exaggerated prosody. When using
+        the assistant audio, assign one voice to each assistant speaker label and keep that pairing consistent across samples.</p>
       <div class="legend" id="legend"></div>
       <div class="chips" id="chips" role="toolbar" aria-label="Filter samples"></div>
       <div id="sessionList" class="session-list"></div>
@@ -103,6 +106,6 @@
 </footer>
 
 <script src="js/charts.js"></script>
-<script src="js/app.js?v=713660248108"></script>
+<script src="js/app.js?v=649a1cb96b89"></script>
 </body>
 </html>

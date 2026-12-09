@@ -18,7 +18,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000053"
    },
-   "sessions": 1908211
+   "sessions": 1908211,
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
+   ]
   },
   {
    "code": "zh",
@@ -38,7 +41,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000084"
    },
-   "sessions": 409368
+   "sessions": 409368,
+   "assistantVoices": [
+    "Qwen3-TTS Uncle_Fu"
+   ]
   },
   {
    "code": "fr",
@@ -58,7 +64,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000355"
    },
-   "sessions": 26654
+   "sessions": 26654,
+   "assistantVoices": [
+    "Qwen3-TTS Ono_Anna"
+   ]
   },
   {
    "code": "ru",
@@ -78,7 +87,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000107"
    },
-   "sessions": 23230
+   "sessions": 23230,
+   "assistantVoices": [
+    "Qwen3-TTS Ono_Anna"
+   ]
   },
   {
    "code": "es",
@@ -98,7 +110,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000266"
    },
-   "sessions": 20229
+   "sessions": 20229,
+   "assistantVoices": [
+    "Qwen3-TTS Uncle_Fu"
+   ]
   },
   {
    "code": "de",
@@ -118,7 +133,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0001340"
    },
-   "sessions": 16242
+   "sessions": 16242,
+   "assistantVoices": [
+    "Qwen3-TTS Serena"
+   ]
   },
   {
    "code": "pt",
@@ -138,7 +156,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000136"
    },
-   "sessions": 10244
+   "sessions": 10244,
+   "assistantVoices": [
+    "Qwen3-TTS Ryan"
+   ]
   },
   {
    "code": "it",
@@ -158,7 +179,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0003639"
    },
-   "sessions": 4849
+   "sessions": 4849,
+   "assistantVoices": [
+    "Qwen3-TTS Uncle_Fu"
+   ]
   },
   {
    "code": "ja",
@@ -178,7 +202,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0000403"
    },
-   "sessions": 3068
+   "sessions": 3068,
+   "assistantVoices": [
+    "Qwen3-TTS Ono_Anna"
+   ]
   },
   {
    "code": "ko",
@@ -198,7 +225,10 @@ window.ED_LANGUAGES = {
    "source": {
     "session_id": "dlg_v1_0001021"
    },
-   "sessions": 2642
+   "sessions": 2642,
+   "assistantVoices": [
+    "Qwen3-TTS Sohee"
+   ]
   }
  ]
 };

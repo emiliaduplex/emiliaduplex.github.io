@@ -14,13 +14,14 @@
  * window.ED_SESSIONS = {
  *   categories: [{id, label}],
  *   sessions: [{ id, title, category, tags: [..], why, lang, duration (s),
+ *     assistantVoices: [display label],
  *     audio: 'assets/audio/<id>.m4a'   // stereo: LEFT = user channel, RIGHT = assistant channel
  *     placeholder: true|false, source: {session_id},
  *     segments: [{ ch: 'user'|'asst'|'backend', start, end, text,
  *                  kind: 'speech'|'backchannel'|'side_talk'|'pause'|'truncated' }],
  *     events:   [{ t, type: one of EVENT_TYPES keys, label, text }] }]
  * }
- * window.ED_LANGUAGES = { languages: [{ code, name, sessions, audio, duration, lines: [{ch, text}], source, placeholder }] }
+ * window.ED_LANGUAGES = { languages: [{ code, name, sessions, audio, duration, assistantVoices, lines: [{ch, text}], source, placeholder }] }
  */
 (function () {
   'use strict';
@@ -45,6 +46,11 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fmtT(t) { t = Math.max(0, t || 0); var m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
+  function addAssistantVoice(parent, voices) {
+    if (!voices || !voices.length) return;
+    var label = voices.length === 1 ? 'Assistant voice' : 'Assistant voices';
+    parent.appendChild(h('p', 'assistant-voice', label + ' · ' + voices.join(', ')));
+  }
   function cssv(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
   /* ---------- theme ---------- */
@@ -150,6 +156,7 @@
     [s.lang].concat(s.tags || []).concat([fmtT(s.duration).replace(/\.\d$/, '') + ' min']).forEach(function (t) { if (t) tags.appendChild(h('span', 'tag', t)); });
     head.appendChild(tags);
     head.appendChild(h('p', 'why', s.why || ''));
+    addAssistantVoice(head, s.assistantVoices);
     card.appendChild(head);
 
     // preload: python http.server has no Range support, so Chrome can only seek inside what is already buffered.
@@ -230,7 +237,11 @@
       var pin = h('div', 'ev-pin', T.letter); pin.style.setProperty('--evc', 'var(' + T.v + ')');
       pin.setAttribute('role', 'button'); pin.setAttribute('aria-label', T.label + ' at ' + fmtT(v.t));
       pin.addEventListener('click', function (ev) { ev.stopPropagation(); seek(v.t, true); });
-      pin.addEventListener('mouseenter', function (ev) { showTip(ev, (v.label || T.label) + '  ' + fmtT(v.t), v.text || ''); });
+      pin.addEventListener('mouseenter', function (ev) {
+        var text = v.text || '';
+        if (v.type === 'paste' && text.length > 160) text = text.slice(0, 159) + '…';
+        showTip(ev, (v.label || T.label) + '  ' + fmtT(v.t), text);
+      });
       pin.addEventListener('mousemove', moveTip); pin.addEventListener('mouseleave', hideTip);
       tl.appendChild(line); tl.appendChild(pin); return { v: v, line: line, pin: pin };
     });
@@ -276,14 +287,21 @@
       if ((g.kind || 'speech') === 'pause' && !g.text) return;
       rows.push({ t: g.start, end: g.end, who: g.ch === 'assistant' ? 'asst' : g.ch, text: g.text || '', kind: g.kind });
     });
-    evs.forEach(function (v) { if (v.text) rows.push({ t: v.t, end: v.t + 0.5, who: 'event', label: (EVENT_TYPES[v.type] || {}).label || v.type, text: v.text }); });
+    evs.forEach(function (v) { if (v.text) rows.push({ t: v.t, end: v.t + 0.5, who: 'event', type: v.type, label: (EVENT_TYPES[v.type] || {}).label || v.type, text: v.text }); });
     rows.sort(function (a, b) { return a.t - b.t; });
     rows.forEach(function (r) {
-      var li = h('li'); li.appendChild(h('span', 'tr-t', fmtT(r.t)));
+      var isPaste = r.type === 'paste';
+      var li = h('li', isPaste ? 'tr-paste' : null);
+      var stamp = h(isPaste ? 'button' : 'span', 'tr-t', fmtT(r.t));
+      if (isPaste) {
+        stamp.type = 'button';
+        stamp.setAttribute('aria-label', 'Play from ' + fmtT(r.t));
+      }
+      li.appendChild(stamp);
       var whoLabel = r.who === 'user' ? 'User' : r.who === 'asst' ? 'Assistant' : r.who === 'backend' ? 'Backend' : r.label;
       if (r.kind && r.kind !== 'speech') whoLabel += ' (' + r.kind.replace('_', ' ') + ')';
       li.appendChild(h('span', 'tr-who ' + r.who, whoLabel)); li.appendChild(h('span', 'tr-x', r.text));
-      li.addEventListener('click', function () { seek(r.t, true); });
+      (isPaste ? stamp : li).addEventListener('click', function () { seek(r.t, true); });
       list.appendChild(li); r.li = li;
     });
     if (s.source && s.source.session_id) {
@@ -383,6 +401,7 @@
       txt.appendChild(w); txt.appendChild(document.createTextNode(ln.text));
     });
     d.appendChild(txt);
+    addAssistantVoice(d, l.assistantVoices);
     if (l.placeholder) top.appendChild(h('span', 'placeholder-badge', 'placeholder'));
     $('#langGrid').appendChild(d);
   });

@@ -128,6 +128,7 @@ h3 { font-size: 18px; margin: 28px 0 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
 .tag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--bg-alt); color: var(--ink-2); border: 1px solid var(--line); }
 .why { font-size: 14px; color: var(--ink-2); margin: 0; }
+.assistant-voice { margin: 4px 0 0; color: var(--asst); font-size: 12.5px; font-weight: 600; }
 .placeholder-badge { font-size: 11px; padding: 1px 7px; border-radius: 6px; background: var(--backend-soft); color: var(--backend); font-weight: 600; margin-left: 6px; vertical-align: 2px; }
 
 .player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 18px; }
@@ -184,6 +185,10 @@ details.transcript summary { cursor: pointer; font-size: 13.5px; color: var(--in
 .tr-list li:last-child { border-bottom: none; }
 .tr-list li:hover { background: var(--bg-alt); }
 .tr-list li.active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tr-list li.tr-paste { cursor: default; }
+.tr-paste button.tr-t { align-self: start; border: 0; background: none; padding: 2px 0 0; text-align: left; cursor: pointer; text-decoration: underline; }
+.tr-paste .tr-who.event { color: var(--ev-paste); }
+.tr-paste .tr-x { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
 .tr-t { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
 .tr-who { font-size: 12px; font-weight: 600; padding-top: 2px; }
 .tr-who.user { color: var(--user); } .tr-who.asst { color: var(--asst); } .tr-who.backend { color: var(--backend); } .tr-who.event { color: var(--ink-3); }
@@ -212,6 +217,7 @@ details.transcript summary { cursor: pointer; font-size: 13.5px; color: var(--in
 .lang-code { font-family: var(--mono); font-size: 12px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; color: var(--ink-2); }
 .lang-name { font-weight: 650; }
 .lang-n { margin-left: auto; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.lang .assistant-voice { margin: 0; }
 .lang-text { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.5; }
 .lang-text .who { font-weight: 600; font-size: 12px; }
 .lang audio { width: 100%; height: 34px; }
