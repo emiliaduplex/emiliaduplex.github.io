@@ -90,6 +90,10 @@
   });
 
   var players = [];
+  function matchesCategory(session, category) {
+    return session.category === category || (session.tags || []).indexOf(category) >= 0;
+  }
+
   var cats = [{ id: 'all', label: 'All' }].concat(SESS.categories || []);
   cats.forEach(function (c) {
     var b = h('button', 'chip', c.label); b.type = 'button'; b.setAttribute('aria-pressed', c.id === 'all' ? 'true' : 'false');
@@ -97,7 +101,7 @@
       [].forEach.call($('#chips').children, function (x) { x.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
       players.forEach(function (p) {
-        var show = c.id === 'all' || p.s.category === c.id || (p.s.tags || []).indexOf(c.id) >= 0;
+        var show = c.id === 'all' || matchesCategory(p.s, c.id);
         p.card.style.display = show ? '' : 'none';
         if (show) p.layout();
       });
@@ -310,7 +314,10 @@
 
   var list = $('#sessionList');
   if (!SESS.sessions.length) list.appendChild(h('p', 'empty', 'No sessions in data/sessions.js yet.'));
-  SESS.sessions.forEach(function (s) { list.appendChild(buildSession(s)); });
+  var sessions = SESS.sessions.slice().sort(function (a, b) {
+    return Number(matchesCategory(b, 'delegation')) - Number(matchesCategory(a, 'delegation'));
+  });
+  sessions.forEach(function (s) { list.appendChild(buildSession(s)); });
   function layoutAll() { players.forEach(function (p) { if (p.card.style.display !== 'none') p.layout(); }); }
   requestAnimationFrame(layoutAll);
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layoutAll, 120); });
